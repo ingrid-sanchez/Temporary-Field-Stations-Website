@@ -273,6 +273,24 @@ const ecoStats = {
 
 };
 
+function scaleApp() {
+
+    const designWidth = 1080;
+    const designHeight = 1920;
+
+    const scaleX = window.innerWidth / designWidth;
+    const scaleY = window.innerHeight / designHeight;
+
+    const scale = Math.min(scaleX, scaleY);
+
+    document.getElementById("app").style.transform =
+        `scale(${scale})`;
+}
+
+window.addEventListener("resize", scaleApp);
+scaleApp();
+
+
 /* icon strip click events + wiggle animation -------------------------------------------------------------------------------------------- */
 document.querySelectorAll(".icon-item").forEach(icon => {
   icon.addEventListener("click", () => {
@@ -280,7 +298,7 @@ document.querySelectorAll(".icon-item").forEach(icon => {
 
     const category = icon.dataset.category;
 
-    // Hide old eco description
+    // Hides old eco description
     ecoDescription.classList.add("hidden");
 
     // Sets header
@@ -311,16 +329,16 @@ function startWiggleCycle() {
   wiggleIndex = 0;
 
   function wiggleNext() {
-    // Remove wiggle from all icons
+    // Removez wiggle from all icons
     icons.forEach(icon => icon.classList.remove("wiggle"));
 
-    // Add wiggle to the current icon
+    // Adds wiggle to the current icon
     icons[wiggleIndex].classList.add("wiggle");
 
-    // Move to next icon
+    // Moves to next icon
     wiggleIndex = (wiggleIndex + 1) % icons.length;
 
-    // Schedule next wiggle
+    // Schedules next wiggle
     wiggleTimer = setTimeout(wiggleNext, 4000);
   }
 
@@ -331,7 +349,7 @@ function stopWiggleCycle() {
   clearTimeout(wiggleTimer);
   wiggleTimer = null;
 
-  // Remove wiggle class from all icons
+  // Removes wiggle class from all icons
   icons.forEach(icon => icon.classList.remove("wiggle"));
 }
 
@@ -341,7 +359,7 @@ document.querySelectorAll("area").forEach(area => {
   area.addEventListener("click", (e) => {
     e.preventDefault();
 
-    // Normalize region name
+    // Name formatting for ecoregion and station data lookup
     const region = area.alt.toLowerCase().trim().replace(/\s+/g, "-");
 
     const eco = ecoData[region];
@@ -349,24 +367,24 @@ document.querySelectorAll("area").forEach(area => {
     /* ecoregion overlays ------------------------------------------------ */
     if (eco) {
 
-      /* Reset caption box and more info button */
+      /* Resets caption box and more info button */
       ecoCaptionBox.textContent = eco.caption;
       ecoCaptionBox.style.display = "none"; // reset each time
       captionVisible = false;
       ecoMoreInfo.style.display = "block";  // show the button
 
 
-      // Show icon strip for ecoregions
+      // Shows icon strip for ecoregions
       currentRegionPrefix = region;
       iconStrip.style.display = "flex"; //show the icon strip
       iconStrip.style.backgroundColor = eco.stripColor; //sets color from ecoregion
 
       
-      // Show ecoregion box, hide station box
+      // Shows ecoregion box, hide station box
       ecoBox.style.display = "block";
       stationBox.style.display = "none";
 
-      // Fill ecoregion content
+      // Fills ecoregion content
       ecoBox.className = "eco-box " + eco.colorClass;
       ecoHeader.textContent = eco.header;
       ecoImage.src = eco.image;
@@ -377,7 +395,7 @@ document.querySelectorAll("area").forEach(area => {
       ecoGraphic.className = "eco-graphic";
       ecoGraphic.classList.add(`graphic-${region}`);
 
-      // Show modal
+      // Shows modal
       modal.style.display = "flex";
       startWiggleCycle();
       return;
@@ -388,7 +406,7 @@ document.querySelectorAll("area").forEach(area => {
 
     if (station) {
 
-      /* Reset caption box and more info button */
+      /* Resets caption box and more info button */
       ecoMoreInfo.style.display = "none";
       ecoCaptionBox.style.display = "none";
       captionVisible = false;
@@ -396,17 +414,18 @@ document.querySelectorAll("area").forEach(area => {
       currentRegionPrefix = null;
       iconStrip.style.display = "none"; // hide the icon strip for stations
 
-      // Show station box, hide eco box
+      // Shows station box, hide eco box
       ecoBox.style.display = "none";
       stationBox.style.display = "flex";
 
-      // Fill station content
+      // Fills station content
       stationHeader.textContent = station.header;
       stationDescription.textContent = station.description;
       stationImage.src = station.image;
       stationQR.src = station.qr;
+      stationLocation.textContent = `Location: ${station.location}`;
 
-      // Show modal
+      // Shows modal
       modal.style.display = "flex";
       startWiggleCycle();
       return;
@@ -461,7 +480,7 @@ document.addEventListener("click", () => {
 });
 
 
-  /* close modal -----------------------------------------------------------------------------------------------------------------*/
+  /* close modal for ecoregions and stations ------------------------------------------------------------------------------------------------------*/
   ecoClose.onclick = () => {
     modal.style.display = "none";
     iconStrip.classList.remove("show");
@@ -528,7 +547,7 @@ document.addEventListener("click", () => {
     }
   });
 
-  /* idle overlay ------------------------------------------------------------- */
+  /* idle overlay -------------------------------------------------------------------------------------------------------------- */
   const IDLE_TIMEOUT = 120000; // 2 minutes in milliseconds idle timer
   let idleTimer;
 
@@ -536,10 +555,10 @@ document.addEventListener("click", () => {
   const idleBox = document.getElementById("idle-box");
 
   const messages = [
-    "Click anywhere to begin!",
-    "Click on an ecoregion to learn more.",
-    "I'll be in the top right corner if you forget what to do...",
-    "Click anywhere to start exploring!"
+    "Tap anywhere to begin!",
+    "Tap on an ecoregion to learn more.",
+    "I'll be in the bottom right corner if you forget what to do...",
+    "Tap anywhere to start exploring!"
   ];
 
   let currentMessage = 0;
@@ -550,7 +569,7 @@ document.addEventListener("click", () => {
   }
 
   function showIdleOverlay() {
-    // Close any open popups
+    // Closes any open popups ---------------------------------
     modal.style.display = "none";
     iconStrip.style.display = "none";
     ecoDescription.classList.remove("hidden");

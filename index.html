@@ -9,9 +9,19 @@
 
 <body>
 
-  <div class="base">
+  <div id="app-scale">
+  <div id="app">
 
-    <img src="Maps/map-base.png" usemap="#image-map" class="map-img">
+<div class="base">
+
+    <img
+        src="Maps/ecoregions-title-placeholder.png"
+        alt="Texas Ecoregions"
+        class="map-title">
+
+    <img src="Maps/map-base.png"
+         usemap="#image-map"
+         class="map-img">
 
     <map name="image-map">
       <!-- Ecoregion selection areas -->
@@ -48,10 +58,10 @@
 
   </div>
 
-  <!-- Popup Modal -->
+  <!-- Popups for ecoregions and stations ------------------------------------------------------------------------------------------>
   <div id="regionModal" class="modal">
   
-    <!-- NEW ECOREGION INFO BOX -->
+    <!-- ECOREGION INFO BOX ------------------------------------->
     <div id="ecoBox" class="eco-box">
       <img id="ecoGraphic" class="eco-graphic" alt="">
       <span id="ecoClose" class="eco-close">×</span>
@@ -78,9 +88,23 @@
 
         <p id="ecoDescription" class="eco-description"></p>
 
+            <!-- Icon strip PNG ---------------------->
+    <div id="iconStrip" class="icon-strip">
+      <div class="icon-strip-inner">
+        <img class="icon-item" data-category="soils" src="Graphics/Icon Strips/Icons/soils.png">
+        <img class="icon-item" data-category="topography" src="Graphics/Icon Strips/Icons/topography.png">
+        <img class="icon-item" data-category="precipitation" src="Graphics/Icon Strips/Icons/precipitation.png">
+        <img class="icon-item" data-category="temperature" src="Graphics/Icon Strips/Icons/temperature.png">
+        <img class="icon-item" data-category="industry" src="Graphics/Icon Strips/Icons/industry.png">
+        <img class="icon-item" data-category="species" src="Graphics/Icon Strips/Icons/species.png">
       </div>
     </div>
 
+      </div>
+    </div>
+
+
+<!-- STATION INFO BOX -------------------------------------------->
 <div id="stationBox" class="station-box">
   
   <div class="station-top">
@@ -108,27 +132,13 @@
 
 
 
-    <!-- OLD PNG POPUP (still used for field stations only) -->
+    <!-- OLD PNG POPUP (still used just for field stations only) -->
     <img id="popupImage" class="popup-image" src="" alt="Region Popup">
 
-    <!-- Secondary overlay image -->
+    <!-- Secondary overlay image -------------->
     <img id="detailImage" class="detail-image" src="" alt="Detail Popup">
 
-    <!-- Icon strip PNG -->
-    <div id="iconStrip" class="icon-strip">
-      <div class="icon-strip-inner">
-        <img class="icon-item" data-category="soils" src="Graphics/Icon Strips/Icons/soils.png">
-        <img class="icon-item" data-category="topography" src="Graphics/Icon Strips/Icons/topography.png">
-        <img class="icon-item" data-category="precipitation" src="Graphics/Icon Strips/Icons/precipitation.png">
-        <img class="icon-item" data-category="temperature" src="Graphics/Icon Strips/Icons/temperature.png">
-        <img class="icon-item" data-category="industry" src="Graphics/Icon Strips/Icons/industry.png">
-        <img class="icon-item" data-category="species" src="Graphics/Icon Strips/Icons/species.png">
-      </div>
-    </div>
-
-
-
-    <!-- icon strip svg map-->
+    <!-- icon strip individual icons -------------------->
     <map name="icon-map" id="iconMap">
       <area target="" alt="soils" title="soils" href="" coords="16,6,108,103" shape="rect">
       <area target="" alt="industry" title="industry" href="" coords="111,7,231,103" shape="rect">
@@ -139,7 +149,7 @@
 
   </div>
 
-  <!-- Idle / Inactivity Overlay -->
+  <!-- Idle / Inactivity Overlay (aka Dave) --------------->
   <div id="idle-overlay" class="hidden">
     <div class="idle-dim"></div>
     <img src="Avatar/idle1.png" class="idle-title" alt="Idle Title">

@@ -1,8 +1,29 @@
-html, body {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  touch-action: manipulation;
+html,
+body {
+    margin: 0;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    touch-action: manipulation;
+}
+
+#app-scale {
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+#app {
+    width: 1080px;
+    height: 1920px;
+
+    transform-origin: center center;
 }
 
 body {
@@ -13,7 +34,7 @@ body {
   font-family: sans-serif;
 }
 
-/* Fixed 1080 x 1920 base */
+/* Fixed to 1080 x 1920 base for digital signage!!! */
 .base {
   position: relative;
   width: 1080px;
@@ -26,6 +47,16 @@ body {
   height: 100%;
   display: block;
   object-fit: cover;
+}
+
+.map-title {
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    z-index: 100;
+    pointer-events: none;
 }
 
 /* Idle / Inactivity Sticker ------------------------------------------------------*/
@@ -45,7 +76,7 @@ body {
 
 #idle-sticker {
   position: fixed;
-  top: 60px;
+  bottom: 60px;
   right: 50px;
   width: 150px;
   cursor: pointer;
@@ -165,13 +196,13 @@ body {
 .icon-strip {
   width: 100%;
   max-width: 900px;
-  height: 180px;              /* adjust as needed */
+  height: 180px;
   margin: 20px auto 0 auto;
 
-  background-color: var(--eco-strip-color);
-  border: 3px solid white;
-  box-shadow: 0 0 25px rgba(255,255,255,0.9);
-  border-radius: 12px;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  outline: none !important;
 
   display: flex;
   justify-content: center;
@@ -187,7 +218,7 @@ body {
 }
 
 .icon-item {
-  height: 100px;     /* adjust until it looks perfect */
+  height: 100px;
   width: auto;
   cursor: pointer;
   transition: transform 0.15s ease;
@@ -211,7 +242,7 @@ body {
 }
 
 .icon-item.active {
-  transform: scale(1.25);     /* slightly bigger */
+  transform: scale(1.25);   /* slightly bigger */
   transition: transform 0.2s ease;
 }
 
@@ -231,9 +262,9 @@ body {
 }
 
 .icon-page-video {
-  width: 200px;        /* square video */
+  width: 200px;   /* square video */
   height: 200px;
-  object-fit: cover;   /* keeps it nicely cropped */
+  object-fit: cover;    /* keeps it nicely cropped */
   border-radius: 12px;
   border: 2px solid white;
 }
@@ -263,7 +294,7 @@ area:hover {
   opacity: 1;
 }
 
-/* --- NEW ECOREGION INFO BOX ------------------------------------------------------ */
+/* NEW ECOREGION INFO BOX ------------------------------------------------------ */
 
 .eco-box {
   position: relative;
@@ -316,7 +347,7 @@ area:hover {
   gap: 20px;
 }
 
-/* TOP HALF — image + graphic */
+/* TOP HALF of station box — image + graphic */
 .station-top {
   flex: 1;
   display: flex;
@@ -338,7 +369,7 @@ area:hover {
   opacity: 0.85;
 }
 
-/* BOTTOM HALF — text + QR */
+/* BOTTOM HALF of station box — text + QR */
 .station-bottom {
   flex: 1;
   display: flex;
@@ -380,14 +411,14 @@ area:hover {
   right: 12px;
   background: transparent;
   border: none;
-  font-size: 32px;
+  font-size: 100px;
   cursor: pointer;
 }
 
 
 
 
-/* Region-specific positions  ------------------------------*/
+/* Region-specific graphic positions  ------------------------------*/
 .graphic-edwards-plateau {
   top: 30%;
   left: 85%;
@@ -404,7 +435,7 @@ area:hover {
 }
 
 .graphic-trans-pecos {
-  top: 35%;
+  top: 45%;
   left: 95%;
 }
 
@@ -514,14 +545,14 @@ area:hover {
   position: absolute;
   top: 10px;
   left: 20px;
-  font-size: 48px;
+  font-size: 100px;
   cursor: pointer;
   color: white;
   text-shadow: 0 0 6px black;
   z-index: 9999;
 }
 
-/* Region colors */
+/* Region colors (can use for back button? or JS colorStrip data) */
 .region-trans-pecos { background-color: #fcb458; }
 .region-high-plains { background-color: #ffd55f; }
 .region-rolling-plains { background-color: #f88d00; }
