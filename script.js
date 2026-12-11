@@ -187,7 +187,11 @@ const ecoStats = {
     precipitation: "Less than 12 inches; mostly in mid-summer.",
     temperature: "Highly variable based on elevation, but generally very hot summers and cold winters.",
     industry: "Livestock ranching, oil extraction, and tourism.",
-    species: "Guadalupe Fescue, Big Bend Mud Turtle, Mexican Black Bear."
+    speciesImages: [
+    "Graphics/trans-pecos-species/guadalupe-fescue.png",
+    "Graphics/trans-pecos-species/mexican-black-bear.png",
+    "Graphics/trans-pecos-species/big-bend-mud-turtle.png"
+    ],
   },
 
   "high-plains": {
@@ -196,7 +200,11 @@ const ecoStats = {
     precipitation: "15–22 inches; mostly during early spring and fall.",
     temperature: "Dry, hot summers and dry, cool winters.",
     industry: "Mostly agriculture and cattle ranching.",
-    species: "Green-flowered Pitaya Cactus, Lesser Prairie-chicken, Palo Duro Mouse"
+    speciesImages: [
+    "Graphics/high-plains-species/pitaya-cactus.png",
+    "Graphics/high-plains-species/palo-duro-mouse.png",
+    "Graphics/high-plains-species/lesser-prairie-chicken.png"
+    ],
   },
 
   "rolling-plains": {
@@ -205,7 +213,11 @@ const ecoStats = {
     precipitation: "20–28 inches; predominantly in May and September.",
     temperature: "Dry, hot summers and cold winters.",
     industry: "Mostly agriculture and livestock ranching.",
-    species: "Texas Poppy Mallow, Texas Horned Lizard, Texas Kangaroo Rat"
+    speciesImages: [
+    "Graphics/rolling-plains-species/texas-poppy-mallow.png",
+    "Graphics/rolling-plains-species/texas-horned-lizard.png",
+    "Graphics/rolling-plains-species/texas-kangaroo-rat.png"
+    ]
   },
 
   "gulf-prairies": {
@@ -214,7 +226,11 @@ const ecoStats = {
     precipitation: "30–50 inches; spread consistently throughout year.",
     temperature: "High humidity; warm summers and mild winters.",
     industry: "Agriculture, some ranching, oil extraction.",
-    species: "Black-spotted Newt, Northern Cat-eyed Snake, Whooping Crane"
+    speciesImages: [
+    "Graphics/gulf-prairies-species/black-spotted-newt.png",
+    "Graphics/gulf-prairies-species/northern-cat-eyed-snake.png",
+    "Graphics/gulf-prairies-species/whooping-crane.png"
+    ]
   },
 
   "cross-timbers": {
@@ -223,7 +239,11 @@ const ecoStats = {
     precipitation: "25–45 inches, but erratic and variable from year-to-year; mostly in late spring/early summer.",
     temperature: "Generally hot summers and cool winters with occasionally freezing conditions.",
     industry: "Agriculture, ranching, and oil extraction.",
-    species: "Texas Pimpleback, Smalleye Shiner, Brazos Water Snake"
+    speciesImages: [
+    "Graphics/cross-timbers-species/texas-pimpleback.png",
+    "Graphics/cross-timbers-species/smalleye-shiner.png",
+    "Graphics/cross-timbers-species/brazos-water-snake.png"
+    ]
   },
 
   "edwards-plateau": {
@@ -232,7 +252,11 @@ const ecoStats = {
     precipitation: "15–34 inches; mostly in late spring/early summer and early fall.",
     temperature: "Hot summers and mild-to-cool winters.",
     industry: "Primarily ranching, hunting, and tourism.",
-    species: "Tobusch Fishhook Cactus, Texas Blind Salamander, Golden-cheeked Warbler"
+    speciesImages: [
+    "Graphics/edwards-plateau-species/tobusch-fishhook-cactus.png",
+    "Graphics/edwards-plateau-species/texas-blind-salamander.png",
+    "Graphics/edwards-plateau-species/golden-cheeked-warbler.png"
+    ]
   },
 
   "south-texas-plains": {
@@ -241,7 +265,11 @@ const ecoStats = {
     precipitation: "20–32 inches; mostly in spring.",
     temperature: "Hot, humid summers with mild winters.",
     industry: "Primarily agriculture, livestock ranching, and hunting",
-    species: "Mexican Burrowing Toad, Texas Tortoise, Ocelot"
+    speciesImages: [
+    "Graphics/south-texas-plains-species/mexican-burrowing-toad.png",
+    "Graphics/south-texas-plains-species/texas-tortoise.png",
+    "Graphics/south-texas-plains-species/ocelot.png"
+    ]
   },
 
   "blackland-prairies": {
@@ -250,7 +278,11 @@ const ecoStats = {
     precipitation: "28–40 inches falling fairly consistently throughout the year.",
     temperature: "Generally hot summers and cool winters with occasionally freezing conditions.",
     industry: "Primarily agriculture and cattle ranching.",
-    species: "Bracted Jewelflower, Fountain Darter, Black-capped Vireo"
+    speciesImages: [
+    "Graphics/blackland-prairies-species/bracted-jewelflower.png",
+    "Graphics/blackland-prairies-species/fountain-darter.png",
+    "Graphics/blackland-prairies-species/black-capped-vireo.png"
+    ]
   },
 
   "post-oak-savannah": {
@@ -259,7 +291,11 @@ const ecoStats = {
     precipitation: "28–40 inches; late spring/early summer.",
     temperature: "Hot humid summers and mild winters with occasional freezing temperatures.",
     industry: "Primarily cattle ranching.",
-    species: "Navasota Ladies’-tresses, Large-fruited Sand-verbena, Houston Toad"
+    speciesImages: [
+    "Graphics/post-oak-savannah-species/navasota-ladies'-tresses.png",
+    "Graphics/post-oak-savannah-species/large-fruited-sand-verbena.png",
+    "Graphics/post-oak-savannah-species/houston-toad.png"
+    ]
   },
 
   "piney-woods": {
@@ -268,7 +304,11 @@ const ecoStats = {
     precipitation: "36–50 inches.",
     temperature: "Warm, humid summers and mild winters.",
     industry: "Primarily timber harvesting.",
-    species: "Louisiana Pine Snake, Red-cockaded Woodpecker, Rafinesque’s Big-eared Bat."
+    speciesImages: [
+    "Graphics/piney-woods-species/louisiana-pine-snake.png",
+    "Graphics/piney-woods-species/red-cockaded-woodpecker.png",
+    "Graphics/piney-woods-species/rafinesque's-big-eared-bat.png"
+    ]
   }
 
 };
@@ -304,8 +344,38 @@ document.querySelectorAll(".icon-item").forEach(icon => {
     // Sets header
     iconPageHeader.textContent = category.charAt(0).toUpperCase() + category.slice(1);
 
-    // Sets description
-    iconPageDescription.textContent = ecoStats[currentRegionPrefix][category];
+    // Clears other region gallery images
+    const speciesGallery =
+    document.getElementById("speciesGallery");
+
+    if (!speciesGallery) return;
+
+    speciesGallery.innerHTML = "";
+
+    if (category === "species") {
+      // Populates species gallery with images
+      iconPageDescription.classList.add("hidden");
+      speciesGallery.classList.remove("hidden");
+
+
+      for (let i = 1; i <= 3; i++) {
+        const img = document.createElement("img");
+        img.src = `Graphics/${currentRegionPrefix}-species/species${i}.png`;
+        img.classList.add("species-image");
+        speciesGallery.appendChild(img);
+        iconPageVideo.classList.add("hidden");
+
+      }
+
+      } else {
+
+      // show text from icons
+      iconPageDescription.classList.remove("hidden");
+      speciesGallery.classList.add("hidden"); //and hide the spceis gallery
+      iconPageDescription.textContent = ecoStats[currentRegionPrefix][category];
+      iconPageVideo.classList.remove("hidden");
+
+      }
 
     // Sets video source
     iconPageVideo.src = `Graphics/Videos/${category}-video.mp4`;
@@ -555,10 +625,7 @@ document.addEventListener("click", () => {
   const idleBox = document.getElementById("idle-box");
 
   const messages = [
-    "Tap anywhere to begin!",
-    "Tap on an ecoregion to learn more.",
-    "I'll be in the bottom right corner if you forget what to do...",
-    "Tap anywhere to start exploring!"
+    "Tap anywhere to explore the ecoregions of Texas!",
   ];
 
   let currentMessage = 0;

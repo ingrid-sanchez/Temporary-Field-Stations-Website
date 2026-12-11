@@ -192,6 +192,27 @@ body {
   transform: scale(1);
 }
 
+/* species gallery inside ecoregion page*/
+
+.species-gallery {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.species-gallery.hidden {
+    display: none;
+}
+
+.species-gallery img {
+    width: 30%;
+    max-width: 250px;
+    height: auto;
+    object-fit: contain;
+}
+
 /* ecoregion icon strips ---------------------------------------------------------------------------------------------------------------*/
 .icon-strip {
   width: 100%;
@@ -420,52 +441,52 @@ area:hover {
 
 /* Region-specific graphic positions  ------------------------------*/
 .graphic-edwards-plateau {
-  top: 30%;
+  top: 20%;
   left: 85%;
 }
 
 .graphic-gulf-prairies {
-  top: 40%;
+  top: 30%;
   left: 80%;
 }
 
 .graphic-cross-timbers {
   top: 3%;
-  left: 90%;
+  left: 92%;
 }
 
 .graphic-trans-pecos {
-  top: 45%;
-  left: 95%;
+  top: 35%;
+  left: 85%;
 }
 
 .graphic-high-plains {
-  top: 45%;
+  top: 35%;
   left: 90%;
 }
 
 .graphic-rolling-plains {
-  top: 38%;
+  top: 28%;
   left: 85%;
 }
 
 .graphic-post-oak-savannah {
-  top: 50%;
+  top: 40%;
   left: 85%;
 }
 
 .graphic-south-texas-plains {
-  top: 52%;
-  left: 78%;
+  top: 42%;
+  left: 88%;
 }
 
 .graphic-piney-woods {
-  top: 37%;
+  top: 27%;
   left: 80%;
 }
 
 .graphic-blackland-prairies {
-  top: 40%;
+  top: 30%;
   left: 90%;
 }
 
