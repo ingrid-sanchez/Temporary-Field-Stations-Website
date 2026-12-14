@@ -142,7 +142,7 @@ const stationData = {
     location: "Fort Davis",
   },
   "white-ranch": {
-    header: "White Ranch",
+    header: "The White Family Outdoor Learning Center",
     description: "This 266-acre living classroom in Hays County and the Texas Hill Country provides channels, floodplains and hill slopes that cover a range of steepness and soil occurrences. The topographic, lithologic and hydrologic variability provides an ability to design and implement long-term hydrological and ecological monitoring and data collection for use in research and teaching.",
     image: "Images/white-ranch-image.jpg",
     qr: "Graphics/white-ranch-qr.png",
@@ -172,7 +172,7 @@ const stationData = {
     "stengl-lost-pines-biological-station": {
     header: "Stengl Lost Pines Biological Station",
     description: "Nearly 600 acres of woodlands and savanna are located 40 miles east of Austin in Bastrop County and available for research and educational programs. Meadows and open areas interface with pine forest at this rural field station.",
-    image: "Images/stengl-image.jpg",
+    image: "Images/stengl-image.png",
     qr: "Graphics/stengl-qr.png",
     location: "Smithville"
   },
