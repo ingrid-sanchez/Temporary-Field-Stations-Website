@@ -218,7 +218,7 @@ body {
   width: 100%;
   max-width: 900px;
   height: 180px;
-  margin: 20px auto 0 auto;
+  margin: 20px auto 0 -20px;
 
   border: none !important;
   box-shadow: none !important;
@@ -320,7 +320,7 @@ area:hover {
 .eco-box {
   position: relative;
   width: 80%;
-  max-width: 900px;
+  min-height: 1200px;
   background: white;
   border: 6px solid white;
   border-radius: 18px;
@@ -553,9 +553,12 @@ area:hover {
 
 #iconStrip {
   width: 100%;
+  justify-content: center;
+  position: absolute;
+  bottom: 0%;
   max-width: 900px;   /* or whatever ecoBox width is */
   display: none;      /* hidden until ecoregion is clicked */
-  margin: 20px auto 0 auto;
+  margin: 20px auto 0 -20px;
   border-radius: 16px;
   border: 3px solid white;
   box-shadow: 0 0px 25px rgba(255, 255, 255, 0.9);
